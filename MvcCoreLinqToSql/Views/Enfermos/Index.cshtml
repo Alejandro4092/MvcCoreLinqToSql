@@ -1,0 +1,28 @@
+﻿<h1>Empleados Linq To SQL</h1>
+<table class="table-bordered">
+    <thead>
+        <tr>
+            <th>Apellido</th>
+            <th></th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Enfermo enfermos in Model)
+        {
+            <tr>
+                <td>@enfermos.Apellido</td>
+
+               <td><a asp-controller="Enfermos" asp-action="Details" asp-route-id="@enfermos.Inscripcion" class="btn btn-info">Details</a>
+                    <a asp-controller="Enfermos"
+                       asp-action="Delete"
+                       class="btn btn-danger"
+                       asp-route-id="@enfermos.Inscripcion">
+                        Delete
+                    </a>
+               
+               </td> 
+            </tr>
+        }
+    </tbody>
+</table>

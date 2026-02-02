@@ -1,0 +1,26 @@
+﻿@model Enfermo
+<h1 style="color:blue">Details</h1>
+<p>
+    <a asp-controller="Enfermos" asp-action="Index"></a>
+</p>
+<ul class="list-group">
+    <li class="list-group-item">
+        Id:@Model.Inscripcion
+    </li>
+    <li class="list-group-item">
+        Apellido:@Model.Apellido
+    </li>
+    <li class="list-group-item">
+        Direccion:@Model.Direccion
+    </li>
+    <li class="list-group-item">
+        Fecha:@Model.FechaNac
+    </li>
+    <li class="list-group-item">
+        Sexo:@Model.Sexo
+    </li>
+    <li class="list-group-item">
+        Nss:@Model.Nss
+    </li>
+
+</ul>

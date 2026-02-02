@@ -21,5 +21,38 @@ namespace MvcCoreLinqToSql.Controllers
             Empleado empleado = this.repo.FindEmpleado(id);
             return View(empleado);
         }
+        public IActionResult BuscadorEmpleados()
+        {
+            return View();
+        }
+        [HttpPost]
+        public IActionResult BuscadorEmpleados(string oficio, int salario)
+        {
+
+            List<Empleado> empleados = this.repo.GetEmpleadosOficioSalario(oficio, salario);
+            if (empleados == null)
+            {
+                ViewData["MENSAJE"] = "No esxisten empleados con oficio " + oficio + " y salario mayor a " + salario;
+                return View();
+            }
+            else
+            {
+                return View(empleados);
+            }
+        }
+        public IActionResult DatosEmpleados()
+        {
+            List<string> oficios = this.repo.GetOficios();
+            ViewData["OFICIOS"] = oficios;
+            return View();
+        }
+        [HttpPost]
+        public IActionResult DatosEmpleados(string oficio)
+        {
+            List<string> oficios = this.repo.GetOficios();
+            ViewData["OFICIOS"] = oficios;
+            ResumenEmpleados model = this.repo.GetEmpleadosOficio(oficio);
+            return View(model);
+        }
     }
 }

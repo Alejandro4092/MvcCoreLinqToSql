@@ -1,0 +1,63 @@
+﻿@model ResumenEmpleados
+@{
+    List<string> oficiosList = ViewData["OFICIOS"] as List<string>;
+}
+<h1>Lambda Linq Empleados</h1>
+
+<form method="post">
+    <div class="form-group">
+        <label>Oficio:</label>
+        <select name="oficio" class="form-control">
+            @foreach(string ofi in oficiosList)
+                {
+                    <option>@ofi</option>
+                }
+            </select>
+    </div>
+    <button type="submit" class="btn btn-warning mt-2">
+        Buscar empleados
+    </button>
+</form>
+
+@if (Model != null && Model.Personas > 0)
+{
+    <hr />
+    <ul class="list-group mt-3">
+        <li class="list-group-item list-group-item-secondary">
+            Personas: @Model.Personas
+        </li>
+        <li class="list-group-item list-group-item-warning">
+            Máximo salario: @Model.MaximoSalarial €
+        </li>
+        <li class="list-group-item list-group-item-dark">
+            Media salarial: @Model.MediaSalarial
+        </li>
+    </ul>
+    <table class="table table-active mt-3">
+        <thead>
+            <tr>
+                <th>Apellido</th>
+                <th>Oficio</th>
+                <th>Salario</th>
+                <th>Departamento</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Empleado empleado in Model.Empleados)
+            {
+                <tr>
+                    <td>@empleado.Apellido</td>
+                    <td>@empleado.Oficio</td>
+                    <td>@empleado.Salario</td>
+                    <td>@empleado.IdDepartamento</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else if (Model != null && Model.Personas == 0)
+{
+    <div class="alert alert-warning mt-3">
+        No se encontraron empleados con ese oficio.
+    </div>
+}
